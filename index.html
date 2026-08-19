@@ -1,0 +1,533 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prashant Bhatt — MBA Digital Marketing & Operations portfolio." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Prashant Bhatt | Digital Marketing & Operations</title>
+
+  <style>
+    :root{
+      --bg:#080808;
+      --bg-soft:#111111;
+      --card:#151515;
+      --card-2:#1a1a1a;
+      --text:#f7f7f7;
+      --muted:#a4a4a4;
+      --line:rgba(255,255,255,.10);
+      --orange:#ff6a00;
+      --orange-2:#ff8a3d;
+      --max:1180px;
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%,rgba(255,106,0,.13),transparent 28rem),
+        radial-gradient(circle at 0% 25%,rgba(255,106,0,.07),transparent 24rem),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(calc(100% - 40px),var(--max));margin:auto}
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:rgba(8,8,8,.78);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:1.15rem;font-weight:850;letter-spacing:-.04em}
+    .logo span{color:var(--orange)}
+    .nav-links{display:flex;gap:28px;align-items:center}
+    .nav-links a{font-size:.9rem;color:#cfcfcf;transition:.25s}
+    .nav-links a:hover{color:var(--orange)}
+    .nav-cta{
+      padding:10px 16px;border:1px solid rgba(255,106,0,.55);
+      border-radius:999px;color:#fff!important;
+    }
+    .nav-cta:hover{background:var(--orange);border-color:var(--orange)}
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 90px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;color:var(--orange);
+      font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;
+      margin-bottom:22px;
+    }
+    .eyebrow::before{content:"";width:30px;height:2px;background:var(--orange)}
+    h1{
+      font-size:clamp(3.4rem,7vw,6.8rem);
+      line-height:.92;letter-spacing:-.075em;max-width:900px;
+    }
+    h1 .orange{color:var(--orange)}
+    .hero-copy{font-size:1.12rem;color:var(--muted);max-width:650px;margin:28px 0 34px}
+    .hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      padding:14px 21px;border-radius:999px;border:1px solid var(--line);
+      font-weight:750;transition:.25s;cursor:pointer;
+    }
+    .btn-primary{background:var(--orange);border-color:var(--orange);color:#0b0b0b}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(255,106,0,.22)}
+    .btn-secondary:hover{border-color:rgba(255,106,0,.7);color:var(--orange)}
+    .hero-stats{
+      margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);
+      max-width:650px;border-top:1px solid var(--line);padding-top:22px;
+    }
+    .stat strong{display:block;font-size:1.65rem;letter-spacing:-.05em}
+    .stat span{color:var(--muted);font-size:.78rem}
+
+    .hero-card{
+      position:relative;background:linear-gradient(145deg,#191919,#0e0e0e);
+      border:1px solid var(--line);border-radius:28px;padding:30px;
+      min-height:430px;display:flex;flex-direction:column;justify-content:space-between;
+      box-shadow:0 35px 100px rgba(0,0,0,.35);
+    }
+    .profile-orb{
+      width:150px;height:150px;border-radius:50%;
+      background:linear-gradient(135deg,var(--orange),#8d2e00);
+      display:grid;place-items:center;font-size:3.3rem;font-weight:900;
+      box-shadow:0 0 80px rgba(255,106,0,.2);
+    }
+    .card-label{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.15em}
+    .card-name{font-size:2rem;font-weight:850;letter-spacing:-.05em;margin-top:8px}
+    .card-role{color:var(--orange);font-weight:700;margin-top:5px}
+    .availability{display:flex;align-items:center;gap:8px;color:#cfcfcf;font-size:.82rem}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 15px var(--orange)}
+
+    /* GENERAL */
+    section{padding:110px 0}
+    .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:45px}
+    .section-kicker{color:var(--orange);font-size:.75rem;text-transform:uppercase;letter-spacing:.17em;font-weight:850;margin-bottom:10px}
+    h2{font-size:clamp(2.1rem,4vw,3.5rem);letter-spacing:-.06em;line-height:1}
+    .section-desc{max-width:510px;color:var(--muted);font-size:.96rem}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .panel{
+      background:rgba(255,255,255,.035);border:1px solid var(--line);
+      border-radius:var(--radius);padding:30px;
+    }
+    .panel p{color:#bcbcbc}
+    .panel p + p{margin-top:17px}
+    .focus-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+    .focus-item{padding:17px;background:#101010;border:1px solid var(--line);border-radius:14px}
+    .focus-item strong{display:block;font-size:.9rem}
+    .focus-item span{display:block;color:var(--muted);font-size:.75rem;margin-top:4px}
+
+    /* EXPERIENCE */
+    .timeline{border-left:1px solid rgba(255,106,0,.35);margin-left:9px}
+    .timeline-item{position:relative;padding:0 0 48px 34px}
+    .timeline-item::before{
+      content:"";position:absolute;left:-6px;top:5px;width:11px;height:11px;
+      border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(255,106,0,.09)
+    }
+    .timeline-top{display:flex;justify-content:space-between;gap:20px;margin-bottom:5px}
+    .timeline-title{font-size:1.15rem;font-weight:800}
+    .timeline-date{color:var(--orange);font-size:.78rem;font-weight:750;white-space:nowrap}
+    .timeline-company{color:#d0d0d0;font-size:.9rem;margin-bottom:13px}
+    .timeline-item ul{padding-left:18px;color:var(--muted)}
+    .timeline-item li{margin:7px 0}
+
+    /* PROJECTS */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{
+      background:linear-gradient(145deg,#171717,#101010);
+      border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+      transition:.3s;position:relative;overflow:hidden;
+    }
+    .project::after{
+      content:"";position:absolute;width:130px;height:130px;border-radius:50%;
+      right:-55px;top:-55px;background:rgba(255,106,0,.07);
+    }
+    .project:hover{transform:translateY(-5px);border-color:rgba(255,106,0,.35)}
+    .project-number{color:var(--orange);font-size:.72rem;font-weight:900;letter-spacing:.13em}
+    .project h3{font-size:1.35rem;letter-spacing:-.04em;margin:12px 0 7px}
+    .project-meta{font-size:.76rem;color:var(--muted);margin-bottom:17px}
+    .project p{color:#aaa;font-size:.9rem}
+    .project ul{padding-left:18px;color:#aaa;margin-top:14px;font-size:.86rem}
+    .project li{margin:6px 0}
+    .tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+    .tag{font-size:.68rem;padding:6px 9px;border-radius:999px;background:#0c0c0c;border:1px solid var(--line);color:#d0d0d0}
+
+    /* SKILLS */
+    .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .skill-card{background:#121212;border:1px solid var(--line);border-radius:18px;padding:26px}
+    .skill-card h3{font-size:1rem;margin-bottom:17px}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chip{padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:#c8c8c8;font-size:.8rem}
+    .chip:hover{border-color:rgba(255,106,0,.5);color:var(--orange)}
+
+    /* CERTS */
+    .certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .cert{display:flex;justify-content:space-between;gap:20px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#111}
+    .cert strong{font-size:.88rem}.cert span{color:var(--muted);font-size:.75rem;text-align:right}
+
+    /* CONTACT */
+    .contact{
+      border:1px solid rgba(255,106,0,.3);border-radius:28px;
+      padding:55px;background:linear-gradient(135deg,rgba(255,106,0,.13),rgba(255,255,255,.025));
+      display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;
+    }
+    .contact h2{max-width:700px}
+    .contact p{color:var(--muted);margin-top:14px;max-width:650px}
+    .contact-links{display:flex;flex-direction:column;gap:10px;min-width:230px}
+    .contact-link{padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#0d0d0d;font-size:.82rem}
+    .contact-link:hover{border-color:rgba(255,106,0,.55);color:var(--orange)}
+
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#777;font-size:.75rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @media(max-width:850px){
+      .nav-links{display:none}
+      .hero-grid,.about-grid,.skills-grid,.contact{grid-template-columns:1fr}
+      .hero-card{min-height:360px}
+      .projects,.certs{grid-template-columns:1fr}
+      .section-head{display:block}
+      .section-desc{margin-top:16px}
+      .contact-links{min-width:0}
+    }
+    @media(max-width:560px){
+      .container{width:min(calc(100% - 28px),var(--max))}
+      section{padding:80px 0}
+      .hero{padding-top:120px}
+      h1{font-size:3.25rem}
+      .hero-stats{gap:12px}
+      .stat strong{font-size:1.25rem}
+      .stat span{font-size:.68rem}
+      .focus-list{grid-template-columns:1fr}
+      .timeline-top{display:block}
+      .timeline-date{display:block;margin-top:4px}
+      .contact{padding:30px}
+      .footer-inner{display:block}
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#home">PRASHANT<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Let's Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Digital Marketing × Operations</div>
+          <h1>Building <span class="orange">brands</span>, content & business impact.</h1>
+          <p class="hero-copy">
+            MBA candidate at Lovely Professional University combining digital marketing,
+            content strategy, e-commerce and operations to turn ideas into measurable outcomes.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work ↗</a>
+            <a href="mailto:bhattprashant558@gmail.com" class="btn btn-secondary">Get In Touch</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>2M+</strong><span>Content Views</span></div>
+            <div class="stat"><strong>₹30K+</strong><span>Project Revenue</span></div>
+            <div class="stat"><strong>15+</strong><span>Sales / Conversions</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div>
+            <div class="profile-orb">PB</div>
+            <div class="card-label" style="margin-top:28px">Portfolio / 2026</div>
+            <div class="card-name">Prashant Bhatt</div>
+            <div class="card-role">Digital Marketing & Operations</div>
+          </div>
+          <div class="availability"><span class="dot"></span> Open to opportunities</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / About</div>
+            <h2>Strategy with execution.</h2>
+          </div>
+          <p class="section-desc">A business-focused profile built around marketing, analytics, e-commerce and operational problem solving.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I am pursuing an MBA at Lovely Professional University with a focus on
+              Digital Marketing and Operations. My work spans social media growth,
+              SEO, e-commerce, sales funnels, market research and supply chain analysis.
+            </p>
+            <p>
+              I enjoy working where creativity meets data — developing campaigns,
+              analyzing performance and translating insights into practical business improvements.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="focus-list">
+              <div class="focus-item"><strong>Digital Marketing</strong><span>SEO · Social · Ads · Content</span></div>
+              <div class="focus-item"><strong>Growth</strong><span>Funnels · Engagement · Acquisition</span></div>
+              <div class="focus-item"><strong>Operations</strong><span>Supply Chain · SERVQUAL · Process</span></div>
+              <div class="focus-item"><strong>Business</strong><span>E-commerce · Product · Strategy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / Experience</div>
+            <h2>Where I learned by doing.</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div class="timeline-title">Digital Marketing Intern</div>
+              <div class="timeline-date">Jun 2026 — Jul 2026</div>
+            </div>
+            <div class="timeline-company">A2it Pvt Ltd · Chandigarh</div>
+            <ul>
+              <li>Conducted keyword research using SEMrush to identify high-search-volume SEO opportunities.</li>
+              <li>Assisted with website deployment, including domain setup, hosting and content management.</li>
+              <li>Assessed market trends and audience insights to support data-driven marketing decisions.</li>
+              <li>Contributed to organic growth and engagement strategies.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / Selected Work</div>
+            <h2>Projects that show range.</h2>
+          </div>
+          <p class="section-desc">From growing a content page to analyzing enterprise supply chains and building e-commerce funnels.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <div class="project-number">01 / SOCIAL GROWTH</div>
+            <h3>Social Media Growth & Content Optimization</h3>
+            <div class="project-meta">@news_huts · Oct 2025 — Present</div>
+            <p>Built a data-informed short-form content strategy focused on reach, engagement and discoverability.</p>
+            <ul>
+              <li>Produced 2M+ views and reached 1.3M+ accounts.</li>
+              <li>Generated 276K+ interactions and engaged 150K+ users.</li>
+              <li>Grew to 550+ followers with 98% non-follower reach.</li>
+              <li>Analyzed 200+ posts and competitor content.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Content Strategy</span><span class="tag">Instagram</span><span class="tag">Analytics</span></div>
+          </article>
+
+          <article class="project">
+            <div class="project-number">02 / OPERATIONS</div>
+            <h3>Amul Supply Chain & Operations Analysis</h3>
+            <div class="project-meta">LPU · Apr 2026 — Jun 2026</div>
+            <p>Analyzed the end-to-end supply chain to identify operational efficiency gaps and improvement opportunities.</p>
+            <ul>
+              <li>Evaluated procurement, production, inventory, warehousing and distribution.</li>
+              <li>Used secondary research and Excel to assess workflows.</li>
+              <li>Recommended data-driven improvements in inventory planning and logistics.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Supply Chain</span><span class="tag">Excel</span><span class="tag">Operations</span></div>
+          </article>
+
+          <article class="project">
+            <div class="project-number">03 / E-COMMERCE</div>
+            <h3>Nivara Jewels</h3>
+            <div class="project-meta">Digital Branding & E-Commerce · LPU · Apr 2026 — May 2026</div>
+            <p>Developed the digital brand identity and e-commerce presence for an artificial jewellery business from scratch.</p>
+            <ul>
+              <li>Built and optimized a Shopify store around product presentation and UX.</li>
+              <li>Implemented SEO and social media strategies.</li>
+              <li>Focused on visibility, engagement and customer acquisition.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Shopify</span><span class="tag">SEO</span><span class="tag">Branding</span></div>
+          </article>
+
+          <article class="project">
+            <div class="project-number">04 / PRODUCT GROWTH</div>
+            <h3>Bizz Sheet</h3>
+            <div class="project-meta">Product Development & Sales Funnel · LPU · Feb 2026 — Apr 2026</div>
+            <p>Created and launched a digital educational product with a conversion-focused sales journey.</p>
+            <ul>
+              <li>Managed ideation, development and execution.</li>
+              <li>Designed a landing page and optimized the sales funnel.</li>
+              <li>Generated ₹10,028 revenue at approximately 4% conversion.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Product</span><span class="tag">Funnel</span><span class="tag">Conversion</span></div>
+          </article>
+
+          <article class="project">
+            <div class="project-number">05 / SERVICE ANALYTICS</div>
+            <h3>Quality Analysis — Jio vs. Airtel</h3>
+            <div class="project-meta">SERVQUAL Model · LPU · Jan 2026 — Mar 2026</div>
+            <p>Used SERVQUAL to evaluate service quality and identify expectation–perception gaps.</p>
+            <ul>
+              <li>Analyzed five service-quality dimensions.</li>
+              <li>Identified bottlenecks affecting customer satisfaction.</li>
+              <li>Prioritized process improvements using weighted gap scores.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">SERVQUAL</span><span class="tag">Analysis</span><span class="tag">CX</span></div>
+          </article>
+
+          <article class="project">
+            <div class="project-number">06 / SALES & BRANDING</div>
+            <h3>Bottle Bloom — Unbranded to Branded</h3>
+            <div class="project-meta">LPU · Aug 2025 — Oct 2025</div>
+            <p>Managed the complete sales cycle and built customer-facing branding through Instagram marketing.</p>
+            <ul>
+              <li>Generated ₹20,000+ revenue through Instagram marketing.</li>
+              <li>Handled product development, pricing and promotion.</li>
+              <li>Used customer feedback to refine positioning and engagement.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Instagram</span><span class="tag">Sales</span><span class="tag">Branding</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 / Skills</div>
+            <h2>Tools, skills & strengths.</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Marketing & Growth</h3>
+            <div class="chips">
+              <span class="chip">SEO</span><span class="chip">SEMrush</span><span class="chip">Social Media Marketing</span>
+              <span class="chip">Meta Ads Manager</span><span class="chip">Content Strategy</span><span class="chip">Organic Growth</span>
+              <span class="chip">Audience Research</span><span class="chip">E-commerce</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Tools & Platforms</h3>
+            <div class="chips">
+              <span class="chip">Canva</span><span class="chip">WordPress</span><span class="chip">Shopify</span>
+              <span class="chip">MS Excel</span><span class="chip">MS PowerPoint</span><span class="chip">MS Word</span>
+              <span class="chip">SEMrush</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Business & Operations</h3>
+            <div class="chips">
+              <span class="chip">Supply Chain Analysis</span><span class="chip">SERVQUAL</span><span class="chip">Process Improvement</span>
+              <span class="chip">Sales Funnel</span><span class="chip">Product Development</span><span class="chip">Market Analysis</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Core Strengths</h3>
+            <div class="chips">
+              <span class="chip">Communication</span><span class="chip">Leadership</span><span class="chip">Teamwork</span>
+              <span class="chip">Adaptability</span><span class="chip">Problem Solving</span><span class="chip">Creative Thinking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">05 / Certifications</div>
+            <h2>Continuous learning.</h2>
+          </div>
+        </div>
+        <div class="certs">
+          <div class="cert"><strong>Six Sigma Yellow Belt — Coursera</strong><span>Jun 2026 — Jul 2026</span></div>
+          <div class="cert"><strong>AI in Digital & Social Media Marketing — SWAYAM</strong><span>Oct 2025 — Jan 2026</span></div>
+          <div class="cert"><strong>Keyword Research Essentials — SEMrush Academy</strong><span>Jul 2025 — Aug 2025</span></div>
+          <div class="cert"><strong>Advanced Excel Certification</strong><span>Jan 2024 — Apr 2024</span></div>
+          <div class="cert"><strong>Fundamentals of Digital Marketing</strong><span>Jun 2023 — Aug 2023</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact">
+          <div>
+            <div class="section-kicker">06 / Contact</div>
+            <h2>Have a project, opportunity or idea?</h2>
+            <p>Let's connect and explore how digital marketing, content and business strategy can create measurable impact.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:bhattprashant558@gmail.com">✉ bhattprashant558@gmail.com</a>
+            <a class="contact-link" href="tel:+918193063084">☎ +91 81930 63084</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/prashantbhatt08" target="_blank" rel="noopener">in LinkedIn Profile ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Prashant Bhatt. All rights reserved.</span>
+      <span>Digital Marketing · Operations · Growth</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path}")
+print(f"Size: {path.stat().st_size:,} bytes")
